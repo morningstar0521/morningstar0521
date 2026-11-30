@@ -8,7 +8,7 @@ Dual degree: **IIT Madras** (Data Science) + **UIT RGPV Bhopal** (CSE), class of
 
 **Currently:** Full Stack Developer at Nakhrali Luxury · Open to **2026 internships** and **2027 full-time** · [ghiyashubh23@gmail.com](mailto:ghiyashubh23@gmail.com)
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=vercel&logoColor=white)](https://sg.ghiyashubh23.workers.dev/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-0d1117?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-pi-gray-0nu2m8jghv.vercel.app/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-shubh--ghiya-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/shubh-ghiya)
 [![Email](https://img.shields.io/badge/Email-ghiyashubh23-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ghiyashubh23@gmail.com)
 [![Live Build](https://img.shields.io/badge/Live_Build-nakhraliluxury.com-22d3ee?style=for-the-badge&logo=shopify&logoColor=black)](https://nakhraliluxury.com/)
