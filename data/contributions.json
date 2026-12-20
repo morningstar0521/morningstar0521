@@ -1,31 +1,31 @@
 {
   "username": "morningstar0521",
-  "generated_at": "2026-12-19T12:23:32Z",
+  "generated_at": "2026-12-20T12:30:12Z",
   "range": {
-    "start": "2025-12-14",
-    "end": "2026-12-19"
+    "start": "2025-12-21",
+    "end": "2026-12-20"
   },
-  "total_contributions": 18300,
-  "active_days": 371,
-  "avg_per_active_day": 49.3,
+  "total_contributions": 17900,
+  "active_days": 365,
+  "avg_per_active_day": 49.0,
   "current_streak": {
-    "length": 371,
-    "start": "2025-12-14",
-    "end": "2026-12-19"
+    "length": 365,
+    "start": "2025-12-21",
+    "end": "2026-12-20"
   },
   "longest_streak": {
-    "length": 371,
-    "start": "2025-12-14",
-    "end": "2026-12-19"
+    "length": 365,
+    "start": "2025-12-21",
+    "end": "2026-12-20"
   },
   "best_day": {
-    "date": "2025-12-20",
-    "count": 200
+    "date": "2026-10-18",
+    "count": 183
   },
   "monthly": [
     {
       "month": "2025-12",
-      "total": 1016
+      "total": 586
     },
     {
       "month": "2026-01",
@@ -73,38 +73,10 @@
     },
     {
       "month": "2026-12",
-      "total": 1413
+      "total": 1443
     }
   ],
   "days": [
-    {
-      "date": "2025-12-14",
-      "count": 75
-    },
-    {
-      "date": "2025-12-15",
-      "count": 27
-    },
-    {
-      "date": "2025-12-16",
-      "count": 52
-    },
-    {
-      "date": "2025-12-17",
-      "count": 4
-    },
-    {
-      "date": "2025-12-18",
-      "count": 54
-    },
-    {
-      "date": "2025-12-19",
-      "count": 18
-    },
-    {
-      "date": "2025-12-20",
-      "count": 200
-    },
     {
       "date": "2025-12-21",
       "count": 27
@@ -1559,7 +1531,11 @@
     },
     {
       "date": "2026-12-19",
-      "count": 150
+      "count": 151
+    },
+    {
+      "date": "2026-12-20",
+      "count": 29
     }
   ]
 }
