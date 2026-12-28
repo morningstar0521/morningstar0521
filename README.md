@@ -21,7 +21,8 @@ Dual degree: **IIT Madras** (Data Science) + **UIT RGPV Bhopal** (CSE), class of
 
 1. **[Nakhrali Luxury](https://github.com/morningstar0521/Nakhrali-Luxury)** ([live](https://nakhraliluxury.com/)): a live store that takes real payments. The server never trusts the price sent by the browser.
 2. **[Idempotent Event Processor](https://github.com/morningstar0521/Idempotent-Event-Processor)**: kill workers, wipe Redis, flood it with duplicates. Zero lost events, zero duplicate effects, 10/10 invariants pass.
-3. **[README Intelligence](https://github.com/morningstar0521/Readme-Intelligence)** ([live](https://readme-intelligence.vercel.app/), [npm](https://www.npmjs.com/package/readme-intel)): a published CLI and GitHub Action that catch README claims the repo contradicts.
+3. **[Tripwire](https://github.com/morningstar0521/tripwire)** ([live dashboard](https://tripwire-fraud.streamlit.app/)): fraud scoring on top of the Event Processor. Kill the scorer mid-write and each payment still gets exactly one score per model version.
+4. **[README Intelligence](https://github.com/morningstar0521/Readme-Intelligence)** ([live](https://readme-intelligence.vercel.app/), [npm](https://www.npmjs.com/package/readme-intel)): a published CLI and GitHub Action that catch README claims the repo contradicts.
 
 ---
 
@@ -31,7 +32,7 @@ Dual degree: **IIT Madras** (Data Science) + **UIT RGPV Bhopal** (CSE), class of
 | --- | --- |
 | **Full-stack systems** | Payments, auth, admin dashboards, deployments |
 | **Reliable backends** | Idempotency, outbox, retries, DLQs, failure testing |
-| **Applied ML** | Recommender systems, NLP, evaluation, experiment tracking |
+| **Applied ML** | Fraud scoring, recommender systems, NLP, evaluation, drift monitoring, shadow testing |
 | **Shipping and operations** | Docker, CI, EC2, Vercel, HF Spaces |
 
 ---
@@ -42,6 +43,7 @@ Dual degree: **IIT Madras** (Data Science) + **UIT RGPV Bhopal** (CSE), class of
 |---|---|---|
 | [**Nakhrali Luxury**](https://github.com/morningstar0521/Nakhrali-Luxury) | Production e-commerce platform for jewellery and gift hampers. Razorpay payments, admin analytics, security hardening. | **Live since January 2026:** [nakhraliluxury.com](https://nakhraliluxury.com/) · 100+ orders processed · 82 API routes · 12 security issues fixed |
 | [**Idempotent Event Processor**](https://github.com/morningstar0521/Idempotent-Event-Processor) | Payment event backend with at-least-once delivery and idempotent effects. | 0 lost events, 0 duplicate effects, 10/10 invariants across chaos runs |
+| [**Tripwire**](https://github.com/morningstar0521/tripwire) | Real-time fraud scoring on the Event Processor's stream, with drift monitoring, shadow deployment and a promotion test. | **Live dashboard:** [tripwire-fraud.streamlit.app](https://tripwire-fraud.streamlit.app/) · **PR-AUC 0.586** vs 0.167 baseline · 155 ms p95 end to end (local) · replayed Kaggle data |
 | [**README Intelligence**](https://github.com/morningstar0521/Readme-Intelligence) | Developer tool that reads a README and checks its claims against the repo. | **Live:** [readme-intelligence.vercel.app](https://readme-intelligence.vercel.app/) · published CLI · GitHub Action · 592 core tests |
 | [**MovieLens Recommender**](https://github.com/morningstar0521/movielens-recommender) | Recommender system on 25M ratings with ALS, FastAPI and Streamlit. | **Live:** [morningstar0521-movielens-recommender.hf.space](https://morningstar0521-movielens-recommender.hf.space/) · **1.53x NDCG@10** over baseline |
 | [**QuickPark**](https://github.com/morningstar0521/Quick-Park) | Parking platform with admin and user dashboards, async emails, PDF receipts. | **Live:** [65-2-59-216.sslip.io](https://65-2-59-216.sslip.io/) · 36 endpoints · **Best Project Award, IIT Madras** |
@@ -77,6 +79,22 @@ Dual degree: **IIT Madras** (Data Science) + **UIT RGPV Bhopal** (CSE), class of
 - **Retries and DLQ.** Exponential backoff with full jitter, dead-letter queue, and safe replay where only one concurrent replay wins.
 - **Proof, not claims.** 9 in-process and 6 Docker chaos scenarios (crashes, lock expiry, Redis loss, poison messages, duplicate storms), each checked against the same 10 invariants.
 - **Local benchmark:** 200 unique events/s for 90 seconds with 3 workers, 18,000 of 18,000 processed, API p95 of 3.78 ms in the duplicate-heavy test. These are local runs, not production numbers.
+
+</details>
+
+<details>
+<summary><b>Tripwire: the ML system around the model</b></summary>
+
+<br>
+
+**Stack:** Python, LightGBM, scikit-learn, FastAPI, Redis Streams, PostgreSQL, Streamlit, Docker Compose, GitHub Actions.
+
+- **Model.** Calibrated LightGBM on a time-ordered split: PR-AUC 0.586 +/- 0.002 over 3 seeds, against 0.167 for logistic regression.
+- **One score per event and model version.** The score is written under a unique key before the message is acknowledged. This held when the scorer was killed between the two steps, and when the Redis stream database was wiped twice mid-run.
+- **Same features in training and serving.** One shared feature package, with parity tests that match online and offline values within 1e-9.
+- **Models earn promotion.** Criteria were fixed in advance. A deliberately weakened model was rejected, and a retrained one was promoted after 20,000 shadow-scored events.
+- **Local benchmark:** 155 ms p95 end to end at 50 events/s, about 220 events/s sustained.
+- **Honest scope:** a replay of historical IEEE-CIS transactions from Kaggle, not live payments. Velocity features gave no net lift, and I reported that.
 
 </details>
 
@@ -163,7 +181,7 @@ Dual degree: **IIT Madras** (Data Science) + **UIT RGPV Bhopal** (CSE), class of
 
 **Testing:** Vitest, Playwright, pytest, k6, Node test runner
 
-**Also:** Flask, FastAPI, Celery, Vue, Tailwind, Vite, Supabase, MLflow, XGBoost, LightGBM, pandas, NumPy
+**Also:** Flask, FastAPI, Streamlit, Celery, Vue, Tailwind, Vite, Supabase, MLflow, XGBoost, LightGBM, pandas, NumPy
 
 **Services and platforms:** Razorpay, Google OAuth, NextAuth, Gemini, Groq, Hugging Face Spaces, Vercel, Cloudflare, Render
 
