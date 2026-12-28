@@ -48,8 +48,6 @@ Dual degree: **IIT Madras** (Data Science) + **UIT RGPV Bhopal** (CSE), class of
 | [**MovieLens Recommender**](https://github.com/morningstar0521/movielens-recommender) | Recommender system on 25M ratings with ALS, FastAPI and Streamlit. | **Live:** [morningstar0521-movielens-recommender.hf.space](https://morningstar0521-movielens-recommender.hf.space/) · **1.53x NDCG@10** over baseline |
 | [**QuickPark**](https://github.com/morningstar0521/Quick-Park) | Parking platform with admin and user dashboards, async emails, PDF receipts. | **Live:** [65-2-59-216.sslip.io](https://65-2-59-216.sslip.io/) · 36 endpoints · **Best Project Award, IIT Madras** |
 | [**Comment Category Prediction**](https://github.com/morningstar0521/Comment-Category-Prediction) | 4-class toxicity classifier on 198K comments, 9-model ensemble. | **5th of 2,343** on Kaggle (top 0.21%) |
-| [**VentureLens**](https://github.com/morningstar0521/VentureLens) | AI startup validation platform for the Indian market. | **Live:** [venturelens-beige.vercel.app](https://venturelens-beige.vercel.app/) · Gemini + Groq in parallel · **Team project.** |
-| [**Aadhaar Command Center**](https://github.com/morningstar0521/UIDAI-Data-Hackathon-Submission) | Fraud and demand signals from UIDAI data across 923 districts. | ~4.94M raw records · 7 ML/statistical models · 31 visualizations · **Team project.** · forecasts are projections |
 
 <details>
 <summary><b>Nakhrali Luxury: what I built and why it was hard</b></summary>
